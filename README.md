@@ -246,24 +246,25 @@ python channel_watcher.py
 
 ### 💻 1. Run Locally (PeakCut Studio UI)
 
-Run directly inside this project repository:
+Use Python 3.11 (the version used by CI) and install FFmpeg before running the local editor. From the repository root, create and activate a virtual environment:
 
 ```bash
-# Install dependencies
-pip install -r requirements.txt
+python -m venv .venv
+# Activate the virtual environment using the command for your shell.
+python -m pip install -r requirements.txt
 
-# Start the OpenShorts server with PeakCut Studio UI
+# Start PeakCut Studio on the local machine
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
-Open **`http://localhost:8000/`** in your browser to start making shorts immediately.
+Open **`http://localhost:8000/`** in your browser. For a first run, use a short local video you have permission to process, and review the export before enabling any publishing integration.
 
 ---
 
-### ⚡ 2. Run on Google Colab (100% Local GPU • Zero API Keys • No CLI)
+### 2. Run the notebook on Google Colab
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/shreeharsh-patil/PeakCut/blob/main/PeakCut_Colab.ipynb)
 
-Run the entire platform directly on **Google Colab** with free NVIDIA GPU acceleration (T4 GPU), **Google's local Gemma model**, and **Faster-Whisper on CUDA** with **zero external API keys, zero rate limits, and no terminal / CLI required**:
+The Colab notebook includes a local-model path for Gemma and Faster-Whisper. GPU availability, hardware, and session limits depend on Colab. Optional hosted services and publishing features have their own requirements:
 
 1. Click the **Open in Colab** badge above or open [PeakCut_Colab.ipynb](https://github.com/shreeharsh-patil/PeakCut/blob/main/PeakCut_Colab.ipynb).
 2. Set Runtime to GPU (**Runtime** → **Change runtime type** → select **T4 GPU**).
